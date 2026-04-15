@@ -1,0 +1,46 @@
+# Análisis de Operaciones Aéreas en Colombia con Apache Spark
+
+Proyecto de la Tarea 3 de Big Data que implementa procesamiento de datos 
+usando Apache Spark sobre el dataset de operaciones aéreas de Aerocivil Colombia.
+
+## Dataset
+
+Operaciones Aéreas Acumuladas en Colombia, publicado por la Aeronáutica Civil 
+en el Portal Nacional de Datos Abiertos de Colombia.
+
+Fuente: https://www.datos.gov.co/resource/jh8x-n6h6.csv
+
+El dataset contiene más de 61.000 registros con información sobre aeropuertos, 
+rutas, empresas, tipos de vuelo y total de operaciones por período.
+
+## Archivos
+
+- `batch_aereo.py` — procesamiento en batch con Spark. Carga el dataset desde HDFS, 
+  realiza limpieza, transformaciones y análisis exploratorio usando RDDs y DataFrames.
+
+- `kafka_producer.py` — genera datos simulados de operaciones aéreas y los envía 
+  al topic de Kafka cada segundo.
+
+- `spark_streaming_consumer.py` — consume los datos del topic de Kafka y calcula 
+  estadísticas en tiempo real por empresa y tipo de operación.
+
+## Cómo ejecutar
+
+Requisitos previos: Hadoop, Spark, Kafka y Python instalados en Ubuntu Server.
+
+Procesamiento batch:
+```bash
+spark-submit batch_aereo.py
+```
+
+Streaming con Kafka (dos terminales):
+```bash
+python3 kafka_producer.py
+```
+```bash
+spark-submit --packages org.apache.spark:spark-sql-kafka-0-10_2.12:3.5.1 spark_streaming_consumer.py
+```
+
+## Tecnologías
+
+Apache Spark 3.5.1, Apache Kafka, Apache Hadoop 3.3.6, PySpark, Python 3, Ubuntu Server 22.04.
